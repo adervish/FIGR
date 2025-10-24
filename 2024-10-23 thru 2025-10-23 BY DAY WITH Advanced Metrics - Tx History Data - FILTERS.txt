@@ -1,0 +1,5 @@
+Filters used --
+fromDate: 2024-10-23
+toDate: 2025-10-23
+granularity: DAY
+advancedMetrics: true

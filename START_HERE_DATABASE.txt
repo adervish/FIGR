@@ -1,0 +1,230 @@
+================================================================================
+PROVENANCE BLOCKCHAIN - BUILD LOAN DATABASE
+================================================================================
+
+NEW! Ignore the CSV and build a complete database directly from blockchain APIs.
+
+Everything you need:
+- Markers (loan pools) with values
+- Blocks with timestamps
+- Joined together in SQLite
+- Ready to query with SQL
+
+================================================================================
+QUICK START (3 COMMANDS)
+================================================================================
+
+1. Install dependencies (10 seconds)
+   pip install requests
+
+2. Build database (5-30 minutes)
+   python build_provenance_database.py
+
+3. Query database (instant)
+   python query_provenance_db.py
+
+Done! You now have a complete SQL database of loans with dates and values.
+
+================================================================================
+WHAT YOU GET
+================================================================================
+
+SQLite database with 3 tables:
+  1. markers       - Loan pool details
+  2. nav_updates   - NAV values with block heights
+  3. blocks        - Block timestamps
+
+Plus a pre-joined view:
+  - nav_with_dates - Everything joined with dates!
+
+Query example:
+  SELECT
+      update_date,
+      SUM(total_value_usd) as total_value
+  FROM nav_with_dates
+  WHERE update_date = '2024-10-23'
+  GROUP BY update_date;
+
+Result: Total loan value on Oct 23, 2024 ✅
+
+================================================================================
+WHY THIS IS BETTER THAN CSV
+================================================================================
+
+CSV Approach:
+  ❌ Only has transaction counts
+  ❌ No actual dollar values
+  ❌ Can't track individual loans
+  ❌ Need to manually join data
+  ❌ No historical tracking
+
+Database Approach:
+  ✅ Complete marker data
+  ✅ Actual NAV dollar values
+  ✅ Block timestamps for dates
+  ✅ Automatically joined
+  ✅ Ready to query with SQL
+  ✅ Easy to export to CSV/Excel
+
+================================================================================
+FILES IN THIS FOLDER
+================================================================================
+
+DATABASE SCRIPTS ⭐ NEW!
+-------------------------
+  build_provenance_database.py
+    → Downloads blockchain data and builds SQLite database
+    → Usage: python build_provenance_database.py
+
+  query_provenance_db.py
+    → Interactive query tool with pre-built queries
+    → Usage: python query_provenance_db.py
+
+  QUICK_START_DATABASE.md
+    → 3-step quick start guide
+
+  DATABASE_GUIDE.md
+    → Complete documentation with example queries
+
+PREVIOUS GUIDES (Still Useful!)
+---------------------------------
+  SOLUTION_SUMMARY.md
+    → How to join NAV with dates manually
+
+  REST_API_REFERENCE.md
+    → Complete API catalog (224+ endpoints)
+
+  TRANSACTION_API_GUIDE.md
+    → Using block/transaction APIs
+
+  README_NAV_TRACKING.md
+    → NAV API guide
+
+  QUICK_START.md
+    → 5-minute curl tutorial
+
+API QUERY SCRIPTS
+------------------
+  join_nav_with_dates.py
+    → Query NAV with timestamps (without database)
+
+  query_provenance_nav.py
+    → Query NAV (current state)
+
+  curl_examples.sh
+    → Interactive curl examples
+
+================================================================================
+RECOMMENDED PATH
+================================================================================
+
+Option A: Build Database (Recommended!)
+  1. Read QUICK_START_DATABASE.md (2 minutes)
+  2. Run python build_provenance_database.py (5-30 minutes)
+  3. Run python query_provenance_db.py (explore data!)
+  4. Export to CSV for Excel/Tableau
+
+Option B: Manual Queries (No Database)
+  1. Read SOLUTION_SUMMARY.md
+  2. Run python join_nav_with_dates.py
+  3. Query APIs directly with curl
+
+================================================================================
+EXAMPLE WORKFLOW
+================================================================================
+
+# 1. Build database
+python build_provenance_database.py
+> Choose option 2 (sample database - faster for testing)
+> Wait 2-5 minutes
+> Database created: provenance_loans.db ✅
+
+# 2. Query it
+python query_provenance_db.py
+> Choose option 5 (top markers by value)
+
+Result:
+  figure.heloc.pool    | $500,000,000
+  acme.mortgage.mbs    | $350,000,000
+  loan.pool.abc        | $280,000,000
+
+# 3. Export to Excel
+python query_provenance_db.py
+> Choose option 11 (export)
+> Choose option b (value by date)
+> Creates: value_by_date.csv ✅
+
+# 4. Open in Excel/Tableau
+Open value_by_date.csv
+Create charts, pivot tables, etc.
+
+================================================================================
+DATABASE QUERIES
+================================================================================
+
+Once you have the database, you can run SQL queries:
+
+Total value on specific date:
+  SELECT SUM(total_value_usd)
+  FROM nav_with_dates
+  WHERE update_date = '2024-10-23';
+
+Top 10 markers:
+  SELECT marker_denom, MAX(total_value_usd) as value
+  FROM nav_with_dates
+  GROUP BY marker_denom
+  ORDER BY value DESC
+  LIMIT 10;
+
+Daily totals:
+  SELECT update_date, SUM(total_value_usd) as total
+  FROM nav_with_dates
+  GROUP BY update_date
+  ORDER BY update_date DESC;
+
+Export with command line:
+  sqlite3 provenance_loans.db
+  .mode csv
+  .output daily_totals.csv
+  SELECT * FROM nav_with_dates;
+  .quit
+
+================================================================================
+TOOLS YOU CAN USE
+================================================================================
+
+Command Line:
+  sqlite3 provenance_loans.db
+
+Python:
+  import sqlite3
+  conn = sqlite3.connect('provenance_loans.db')
+  # Run queries...
+
+GUI Tools:
+  - DB Browser for SQLite (free)
+  - DBeaver (free)
+  - DataGrip (paid)
+
+Excel/Tableau:
+  - Export CSVs from query script
+  - Or connect directly to SQLite file
+
+================================================================================
+NEXT COMMAND TO RUN
+================================================================================
+
+python build_provenance_database.py
+
+(Then follow the prompts!)
+
+================================================================================
+HELP & DOCUMENTATION
+================================================================================
+
+Quick start:     QUICK_START_DATABASE.md
+Full guide:      DATABASE_GUIDE.md
+API reference:   REST_API_REFERENCE.md
+General help:    SOLUTION_SUMMARY.md
+
+================================================================================
